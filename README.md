@@ -177,3 +177,7 @@ See [portable networking and capture controls](docs/portable-networking.md) and
 Use the [private model release tooling](docs/model-weights.md) to publish verified
 material student exports from ventunoq and fetch a commit-pinned release onto
 Stepwise. The running console continues to use local model files offline.
+
+### Classify snapshots from a separate process
+
+`python -m board.classify_snapshots --source "$RGB_CONSOLE_URL" --frames 3` runs the existing detector on distinct color frames from a running RGB Console. Set `RGB_CONSOLE_URL` to the application base URL reachable by that process. Run from the checkout with the model, OpenCV, NumPy and ONNX Runtime installed. Each output line contains a frame ID, inference time and detections. The final line identifies the model and execution provider. Capture hardware stays under the control of the source console.

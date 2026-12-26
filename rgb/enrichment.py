@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import logging
+import os
 import threading
 import time
 from uuid import uuid4
@@ -69,7 +70,8 @@ def read_boxes(endpoint,event,full,items,store=None,job_id=None):
             'Return multiple materials when visible, each with its own confidence and visual reason. Use an empty materials list when no material can be identified. '
             'Return one observation per listed box_index, without omissions or extra boxes. '
             'Crops and classifier answers: '+json.dumps(metadata)+'. Output schema: '+json.dumps(SCHEMA))
-    body={'model':endpoint['model'],'stream':False,'think':False,'format':SCHEMA,'messages':[{'role':'user','content':prompt,'images':[full]+[i['image'] for i in items]}],'options':{'num_ctx':8192,'num_predict':1600,'temperature':0}}
+    num_ctx=int(os.getenv('VLM_NUM_CTX','65536'))
+    body={'model':endpoint['model'],'stream':False,'think':False,'format':SCHEMA,'messages':[{'role':'user','content':prompt,'images':[full]+[i['image'] for i in items]}],'options':{'num_ctx':num_ctx,'num_predict':1600,'temperature':0}}
     attempt={'attempt_id':str(uuid4()),'job_id':job_id,'model':endpoint['model'],'endpoint':endpoint['url'],'started_at':now(),'box_indices':[i['index'] for i in items],'prompt':prompt,'prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest(),'schema_version':3,'settings':store.settings() if store else None,'crop_fingerprints':[i['fingerprint'] for i in items],'request_options':body['options']}
     attempt['implementation_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     try:

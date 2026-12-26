@@ -5,7 +5,7 @@ metadata:
   namespace: rgb-classifier
 data:
   SOURCES_JSON: '{"unoq":{"label":"Arduino Uno Q","location":""}}'
-  VLM_ENDPOINTS_JSON: '[{"url":"http://ollama-vlm-pool.ollama.svc.cluster.local:11434","model":"qwen3.5:9b-q4_K_M"}]'
+  VLM_ENDPOINTS_JSON: '[{"url":"http://ollama-eisbox.ollama.svc.cluster.local:11434","model":"gemma4:31b"}]'
   IMAGE_DIR: /data/images
 ---
 apiVersion: apps/v1

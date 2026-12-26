@@ -64,7 +64,7 @@ spec:
   egress:
     - to:
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: ollama}}
-          podSelector: {matchLabels: {localk8s.io/ollama-vlm-group: qwen9}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: ollama-eisbox-0}}
       ports: [{port: 11434, protocol: TCP}]
 ---
 apiVersion: networking.k8s.io/v1

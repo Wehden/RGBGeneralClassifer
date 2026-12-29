@@ -1,0 +1,2 @@
+# Installed on top of board/requirements.txt by Dockerfile.yoloe.
+onnxruntime==1.24.4

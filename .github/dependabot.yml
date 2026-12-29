@@ -10,3 +10,20 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+  - package-ecosystem: pip
+    directories:
+      - /
+      - /board
+      - /training/materials
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+  - package-ecosystem: docker
+    directories:
+      - /
+      - /board
+      - /training/materials
+      - /deploy
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3

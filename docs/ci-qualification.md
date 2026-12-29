@@ -49,7 +49,9 @@ Do not omit code or add coverage exclusions merely to clear a gate.
 Actionlint checks workflow syntax, expressions and shell commands.
 Syntax/undefined-name checks, strict pytest configuration/markers, dependency
 consistency checks and immutable action/image pins run alongside behavioral tests.
-Dependabot proposes weekly GitHub Action and browser-test dependency updates.
+Dependabot proposes weekly GitHub Action, browser-test, Python and Docker image updates.
+See [dependency inventory and API traceability](dependency-api-coverage.md) for
+manifest ownership, explicit exceptions, update-job evidence and remaining gaps.
 The scheduled full run also exposes breakage from unpinned transitive packages.
 
 ## Local reproduction

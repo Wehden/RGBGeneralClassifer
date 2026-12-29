@@ -1,7 +1,8 @@
 ARG BASE_IMAGE=rgb-classifier:board-base
 FROM ${BASE_IMAGE}
 USER root
-RUN pip install --no-cache-dir onnxruntime==1.24.4
+COPY board/requirements-yoloe.txt /tmp/requirements-yoloe.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-yoloe.txt
 COPY board /app/board
 COPY common /app/common
 COPY models/yoloe-26n-pf-320 /app/models/yoloe-26n-pf-320

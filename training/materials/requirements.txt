@@ -1,0 +1,7 @@
+# Production GPU trainer packages; base torch/CUDA come from the pinned image.
+transformers==4.57.6
+numpy==2.4.6
+pillow==12.3.0
+openvino==2026.2.1
+sentencepiece==0.2.1
+protobuf==7.36.2

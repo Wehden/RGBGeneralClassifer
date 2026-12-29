@@ -1,0 +1,55 @@
+{
+  "spec": "docs/local-femto-bedrock-design.md",
+  "job": "unit",
+  "requirements": {
+    "API-01": [
+      "tests/test_local.py::test_frame_bundle_raw_planes_calibration_and_headers"
+    ],
+    "API-02": [
+      "tests/test_local.py::test_settings_concurrency_restart_and_cli_defaults"
+    ],
+    "API-03": [
+      "tests/test_local.py::test_frame_eviction_and_pinned_detections_pending"
+    ],
+    "API-04": [
+      "tests/test_local.py::test_frame_bundle_raw_planes_calibration_and_headers"
+    ],
+    "API-05": [
+      "tests/test_local.py::test_frame_bundle_raw_planes_calibration_and_headers"
+    ],
+    "API-06": [
+      "tests/test_api_contracts.py::test_pinned_camera_http_error_boundaries",
+      "tests/test_local.py::test_stale_camera_leaves_status_health_archive_available"
+    ],
+    "API-07": [
+      "tests/test_local.py::test_all_eight_stream_slots_released_without_generator_iteration"
+    ],
+    "API-08": [
+      "tests/test_api_contracts.py::test_camera_http_reads_and_rejected_capture_do_not_queue_model_calls",
+      "tests/test_local.py::test_evidence_export_and_unauthenticated_camera_write"
+    ],
+    "DATA-02": [
+      "tests/test_local.py::test_archive_idempotence_conflicts_and_exact_assets"
+    ],
+    "DATA-07": [
+      "tests/test_local.py::test_stale_evaluation_and_local_review_export_snapshot"
+    ],
+    "VLM-04": [
+      "tests/test_local.py::test_invalid_bedrock_response_never_becomes_a_label"
+    ],
+    "VLM-07": [
+      "tests/test_local.py::test_pause_and_manual_fallback_pin"
+    ]
+  },
+  "protected_archive_spec": "docs/design.md",
+  "protected_archive_tests": [
+    "tests/test_web.py::test_ingest_requires_token",
+    "tests/test_web.py::test_ingest_role_cannot_expose_history_images_or_live",
+    "tests/test_portable.py::test_source_token_not_ip_identity",
+    "tests/test_web.py::test_dedup_replay_history_and_image"
+  ],
+  "partial_requirements": {
+    "API-02": "Mapped test checks CLI/settings defaults and persistence, not production listener bind/status end-to-end. Existing browser lane uses a real loopback synthetic service.",
+    "API-07": "Mapped unit case checks admission/release through the registered view; concurrent HTTP socket capacity is qualified separately by the browser/container lanes."
+  }
+}

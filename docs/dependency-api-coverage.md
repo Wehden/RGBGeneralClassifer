@@ -114,7 +114,9 @@ is established here. Those remain separate acceptance work, not green API claims
   new-head Python 3.12/3.13 CI or native image build receipts.
 - No new image was built or pulled, so there is no disposable Docker image to
   retire. The requirements extraction still needs normal image qualification.
-  The existing CI would run all hosted runtime/container/training lanes on a
-  PR; it has no narrow config-only trigger. Under this task's no-broad-workload-
-  tests constraint, pushing a PR and launching that matrix are deferred to the
-  owner. No new-head CI run or Dependabot execution receipt is claimed.
+  The initial preparation stopped before pushing because a PR triggers all
+  hosted runtime/container/training lanes. The owner subsequently authorized
+  pushing this branch and running that existing CI matrix. Current-head results
+  are recorded in the PR checks; this document does not predeclare their outcome.
+  Dependabot update-job execution still requires the configuration to reach the
+  default branch and remains separate from CI.

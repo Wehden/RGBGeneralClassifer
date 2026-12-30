@@ -21,9 +21,18 @@ updates:
   - package-ecosystem: docker
     directories:
       - /
-      - /board
       - /training/materials
       - /deploy
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+  # LiteRT 2.1.6 has no Python 3.15 wheel on either deployed architecture.
+  # Keep the board on its qualified 3.12 ABI; do not relax device dependencies.
+  - package-ecosystem: docker
+    directory: /board
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: python
+        versions: [">=3.13"]

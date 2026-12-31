@@ -6,10 +6,23 @@ from pathlib import Path
 import secrets
 import subprocess
 import tempfile
+
+import yaml
 from uuid import uuid4
 
-REDIS_IMAGE = 'redis:7.4.9-alpine@sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99'
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def deployment_redis_image(manifest=None):
+    """Qualify the reviewed candidate manifest, never an unrelated test pin."""
+    documents = yaml.safe_load_all((manifest or ROOT / 'deploy/app.yaml').read_text())
+    images = [container['image'] for doc in documents
+              if doc and doc.get('kind') == 'Deployment' and doc.get('metadata', {}).get('name') == 'rgb-redis'
+              for container in doc['spec']['template']['spec']['containers']
+              if container.get('name') == 'redis']
+    if len(images) != 1 or not images[0].startswith('redis:') or '@sha256:' not in images[0]:
+        raise ValueError('Expected one immutable Redis deployment image')
+    return images[0]
 
 
 def docker(*args, capture=False):
@@ -23,6 +36,8 @@ def main():
     parser.add_argument('--service-image', default='rgb-classifier:ci')
     parser.add_argument('--board-image', default='rgb-board-yoloe:ci')
     args = parser.parse_args()
+    redis_image = deployment_redis_image()
+    print('Qualifying candidate Redis image:', redis_image, flush=True)
     prefix = 'rgb-ci-' + uuid4().hex[:12]
     network, volume = prefix + '-network', prefix + '-images'
     redis_name, service_name = prefix + '-redis', prefix + '-service'
@@ -31,7 +46,7 @@ def main():
     if os.environ.get('GITHUB_ACTIONS'):
         print('::add-mask::' + token, flush=True)
         print('::add-mask::' + password, flush=True)
-    docker('pull', REDIS_IMAGE)
+    docker('pull', redis_image)
     try:
         docker('network', 'create', '--internal', network)
         docker('volume', 'create', volume)
@@ -54,7 +69,7 @@ def main():
                    "import os;os.chown('/data',1000,1000);os.chmod('/data',0o700)")
             docker('run', '-d', '--name', redis_name, '--network', network,
                    '--network-alias', 'redis', '--mount', f'type=bind,src={config},dst=/ci/redis.conf,readonly',
-                   REDIS_IMAGE, 'redis-server', '/ci/redis.conf')
+                   redis_image, 'redis-server', '/ci/redis.conf')
             docker('run', '-d', '--name', service_name, '--network', network,
                    '--network-alias', 'service', '--env-file', env,
                    '--mount', f'type=volume,src={volume},dst=/data', args.service_image)

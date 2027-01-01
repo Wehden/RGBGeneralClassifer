@@ -2,6 +2,9 @@
 from importlib.metadata import version
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
+import shutil
 import numpy as np
 import torch
 import torchvision
@@ -41,3 +44,23 @@ with tempfile.TemporaryDirectory(prefix='rgb-export-contract-') as directory:
     result = compiled([inputs.numpy()])[compiled.output(0)]
     np.testing.assert_allclose(result, expected, rtol=1e-3, atol=1e-4)
 print('PASS actual Torch ONNX export and ONNX Runtime / OpenVINO CPU load')
+
+# Execute the actual production CLI guards using real installed dependencies.
+# Invalid private inputs must stop at checksum validation before model loading.
+root = Path(__file__).resolve().parents[1]
+with tempfile.TemporaryDirectory(prefix='rgb-export-cli-contract-') as directory:
+    temporary = Path(directory)
+    checkpoint = temporary / 'invalid-checkpoint.pt'
+    checkpoint.write_bytes(b'CI intentionally invalid checkpoint; no model weights')
+    output = temporary / 'output'
+    output.mkdir()
+    shutil.copyfile(root / 'models/yoloe-26n-pf-320/manifest.json', output / 'manifest.json')
+    for script, error in [('export-materials.py', 'Checkpoint mismatch'),
+                          ('export-yoloe.py', 'Source checkpoint checksum mismatch')]:
+        result = subprocess.run([sys.executable, str(root / 'scripts' / script),
+                                 '--checkpoint', str(checkpoint), '--output', str(output)],
+                                capture_output=True, text=True, timeout=60)
+        assert result.returncode != 0, script
+        assert error in result.stderr, (script, result.stdout, result.stderr)
+        assert not (output / 'model.onnx').exists()
+        print('PASS actual exporter CLI dependency and checkpoint rejection:', script)

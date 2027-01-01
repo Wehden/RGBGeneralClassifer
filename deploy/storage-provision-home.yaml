@@ -9,7 +9,7 @@ spec:
   hostPID: true
   containers:
     - name: setup
-      image: alpine:3.22
+      image: alpine:3.25
       securityContext:
         privileged: true
       command: [sh, -ec]

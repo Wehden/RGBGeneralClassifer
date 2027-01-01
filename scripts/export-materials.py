@@ -16,7 +16,7 @@ import onnx
 import onnxslim
 from ultralytics import YOLOE
 if ultralytics.__version__!='8.4.188':raise RuntimeError('Expected ultralytics==8.4.188')
-if (str(torch.__version__),onnx.__version__,onnxslim.__version__)!=('2.9.1+cpu','1.20.1','0.1.82'):raise RuntimeError('Export dependency version mismatch')
+if (str(torch.__version__),onnx.__version__,onnxslim.__version__)!=('2.14.0+cpu','1.20.1','0.1.82'):raise RuntimeError('Export dependency version mismatch')
 expected='1741c1f8da3cea47e2c01829c334a50dc0b9bbd05e685b90a3ce84fae32c8c1b'
 if hashlib.sha256(a.checkpoint.read_bytes()).hexdigest()!=expected:raise ValueError('Checkpoint mismatch')
 labels=['plastic','paper','metal','film','liquid','glass','cardboard','wood','textile','rubber','ceramic','foam']

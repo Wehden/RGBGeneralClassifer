@@ -264,7 +264,9 @@ jobs:
           docker run --rm --network none --entrypoint python rgb-classifier:ci -m pip check
           docker run --rm --network none --entrypoint python rgb-board-yoloe:ci -m pip check
       - name: Qualify private service startup, real Redis, restart and board inference
-        run: python3 scripts/ci-container-smoke.py
+        run: |
+          python3 scripts/ci-container-smoke.py
+          python3 ci/provisioner_contract.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

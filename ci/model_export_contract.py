@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix='rgb-export-contract-') as directory:
     actual = session.run(None, {'pixels': inputs.numpy()})[0]
     np.testing.assert_allclose(actual, expected, rtol=1e-4, atol=1e-5)
     core = openvino.Core()
-    compiled = core.compile_model(core.read_model(str(path)), 'CPU')
+    compiled = core.compile_model(core.read_model(str(path)), 'CPU', {'INFERENCE_PRECISION_HINT': 'f32'})
     result = compiled([inputs.numpy()])[compiled.output(0)]
     np.testing.assert_allclose(result, expected, rtol=1e-3, atol=1e-4)
 print('PASS actual Torch ONNX export and ONNX Runtime / OpenVINO CPU load')
